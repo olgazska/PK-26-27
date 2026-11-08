@@ -26,41 +26,37 @@ using namespace std;
 
 int main() {
 
-    int rozmiar;
+  int rozmiar;
 
-    cout << "Rozmiar: ";
-    cin >> rozmiar;
+  cout << "Rozmiar: ";
+  cin >> rozmiar;
 
-    int wiersze, kolumny;
-    int nr_komorki = 1;
+  for ( int w = 0; w < rozmiar; w++ ) {
 
-    for ( int w = 0; w < wiersze; w++ ) {
+    for ( int k = 0; k < rozmiar; k++ ) {
 
-       
+      //co ma sie dziac w kolumnie 
 
+      if ( (w + k) % 2 == 0 ) {
 
+        cout << "##";
 
-        for ( int k = 0; k < kolumny; k++ ) {
+      }
 
-             //co ma sie dziac w kolumnie
+      else {
 
-            cout << nr_komorki;
-            nr_komorki++;
+        cout << "  ";
 
-
-
-        }
-        
-        //co ma sie dziac w wierszach
-
-        cout << endl;
-
+      }
 
 
     }
+        
+    //co ma sie dziac w wierszach
 
+    cout << endl;
 
+  }
 
-
-    return 0;
+  return 0;
 }
