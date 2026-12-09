@@ -11,11 +11,53 @@ Wyjście:
 
 Podaj wartość: 144
 Następny wyraz ciągu to 233
-Wyjście:
 
 Podaj wartość: 140
 Następny wyraz ciągu to 144
-Wyjście:
 
 Podaj wartość: -1
 Wartość nie może być ujemna */
+
+#include <iostream>
+
+using namespace std;
+
+int fib (int liczba) {
+
+    int pierwsza = 0;
+    int druga = 1;
+
+    int aktualna;
+
+    do {
+
+        aktualna = pierwsza + druga; 
+
+        pierwsza = druga;
+        druga = aktualna;
+    }
+    while (aktualna <= liczba);
+
+    return aktualna;
+}
+
+int main () {
+
+    int wartosc;
+
+    cout << "Podaj wartość: ";
+    cin >> wartosc;
+
+    if (wartosc < 0) {
+
+        cout << "Wartość nie może być ujemna";
+    }
+
+    else {
+
+        cout << "Następny wyraz ciągu to " << fib (wartosc);
+
+    }
+
+    return 0;
+}

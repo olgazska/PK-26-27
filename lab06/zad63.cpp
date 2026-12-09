@@ -24,6 +24,7 @@ Nieprawidłowe działanie */
 
 
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
@@ -60,31 +61,38 @@ int main () {
     float a;
     char operacja;
     float b;
+    float wynik;
 
     cout << "Działanie: ";
     cin >> a >> operacja >> b;
 
-    switch (operacja);
+    switch (operacja) {
 
-        case '+'
+        case '+':
+            wynik = dodaj(a,b);
+            cout << fixed << setprecision(6) << "Wynik: " << wynik;
+        break;
 
+        case '-':
+            wynik = odejmij(a,b);
+            cout << fixed << setprecision(6) << "Wynik: " << wynik;
+        break;
 
+        case '*':
+            wynik = pomnoz(a,b);
+            cout << fixed << setprecision(6) << "Wynik: " << wynik;
+        break;
 
+        case '/':
+            wynik = podziel(a,b);
+            cout << fixed << setprecision(6) << "Wynik: " << wynik;
+        break;
 
+        default:
+            cout << "Nieprawidłowe działanie" << endl;
+        break;
 
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    return 0;
 }
