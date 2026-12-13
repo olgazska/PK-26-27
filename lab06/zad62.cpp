@@ -29,139 +29,89 @@ using namespace std;
 void jednosci (int x) {
 
     switch (x) {
-
-        case 1:
-        cout << "jeden ";
-        break;
-
-        case 2:
-        cout << "dwa ";
-        break;
-
-        case 3:
-        cout << "trzy ";
-        break;
-
-        case 4:
-        cout << "cztery ";
-        break;
-
-        case 5:
-        cout << "pięć ";
-        break;
-
-        case 6:
-        cout << "sześć ";
-        break;
-
-        case 7:
-        cout << "siedem ";
-        break;
-
-        case 8:
-        cout << "osiem ";
-        break;
-
-        case 9:
-        cout << "dziewięć ";
-        break;
-
-        default:
-        break;
-
+        case 1: cout << "jeden "; break;
+        case 2: cout << "dwa "; break;
+        case 3: cout << "trzy "; break;
+        case 4: cout << "cztery "; break;
+        case 5: cout << "pięć "; break;
+        case 6: cout << "sześć "; break;
+        case 7: cout << "siedem "; break;
+        case 8: cout << "osiem "; break;
+        case 9: cout << "dziewięć "; break;
     }
 
 }
 
-void dziesiatki (int x) {
+void dziesiatki (int liczba) {
 
-    switch (x) {
+    if ( liczba >= 10 && liczba <=19 ) {
+        
+        switch (liczba) {
+            case 10: cout << "dziesięć"; break;
+            case 11: cout << "jedenaście"; break;
+            case 12: cout << "dwanaście"; break;
+            case 13: cout << "trzynaście"; break;
+            case 14: cout << "czternaście"; break;
+            case 15: cout << "piętnaście"; break;
+            case 16: cout << "szesnaście"; break;
+            case 17: cout << "siedemnaście"; break;
+            case 18: cout << "osiemnaście"; break;
+            case 19: cout << "dziewiętnaście"; break;
+        }
+        return;
+    }
 
-        case 1:
-        cout << "dziesięć ";
-        break;
+    int d = liczba / 10;
+    int j = liczba % 10;
 
-        case 2:
-        cout << "dwadzieścia ";
-        break;
+    switch (d) {
+        case 1: cout << "dziesięć "; break;
+        case 2: cout << "dwadzieścia "; break;
+        case 3: cout << "trzydzieści "; break;
+        case 4: cout << "czterdzieści "; break;
+        case 5: cout << "pięćdziesiąt "; break;
+        case 6: cout << "sześćdziesiąt "; break;
+        case 7: cout << "siedemdziesiąt "; break;
+        case 8: cout << "osiemdziesiąt "; break;
+        case 9: cout << "dziewięćdziesiąt "; break;
+    }
 
-        case 3:
-        cout << "trzydzieści ";
-        break;
+    if ( j > 0 ) {
 
-        case 4:
-        cout << "czterydzieści ";
-        break;
+        if ( d > 0 ) {
 
-        case 5:
-        cout << "pięćdziesiąt ";
-        break;
+            cout << " ";
+        }
 
-        case 6:
-        cout << "sześćdziesiąt ";
-        break;
-
-        case 7:
-        cout << "siedemdziesiąt ";
-        break;
-
-        case 8:
-        cout << "osiemdziesiąt ";
-        break;
-
-        case 9:
-        cout << "dziewięćdziesiąc ";
-        break;
-
-        default:
-        break;
-
+        jednosci (j);
     }
 }
 
-void setki (int x) {
+void setki (int liczba) {
 
-    switch (x) {
+    int s = liczba / 100;
+    int reszta = liczba % 100;
 
-        case 1:
-        cout << "sto ";
-        break;
+    switch (s) {
+        case 1: cout << "sto "; break;
+        case 2: cout << "dwieście "; break;
+        case 3: cout << "trzysta "; break;
+        case 4: cout << "czterysta "; break;
+        case 5: cout << "pięćset "; break;
+        case 6: cout << "sześćset "; break;
+        case 7: cout << "siedemset "; break;
+        case 8: cout << "osiemset "; break;
+        case 9: cout << "dziewięćset "; break;
+    }
 
-        case 2:
-        cout << "dwieście ";
-        break;
+    if ( reszta > 0 ) {
 
-        case 3:
-        cout << "trzysta ";
-        break;
+        if ( s > 0 ) {
 
-        case 4:
-        cout << "czterysta ";
-        break;
+            cout << " ";
+        }
 
-        case 5:
-        cout << "pięćset ";
-        break;
-
-        case 6:
-        cout << "sześćset ";
-        break;
-
-        case 7:
-        cout << "siedemset ";
-        break;
-
-        case 8:
-        cout << "osiemset ";
-        break;
-
-        case 9:
-        cout << "dziewięćset ";
-        break;
-
-        default:
-        break;
-
+        dziesiatki (reszta);
     }
 }
 
@@ -169,12 +119,16 @@ void setki (int x) {
 int main () {
 
     int liczba;
-    int j;
-    int d;
-    int s;
 
     cout << "Liczba: ";
     cin >> liczba;
+
+    if (liczba == 0) {
+
+        cout << "zero" << endl;
+
+        return 0;
+    }
 
     if (liczba < 0) {
 
@@ -183,20 +137,7 @@ int main () {
         liczba = -liczba;
     }
 
-    j = liczba % 10;
-    d = (liczba / 10) % 10;
-    s = liczba / 100;
-
-    setki (s);
-
-    dziesiatki (d);
-
-    jednosci (j);
-
-
-
-
-
+    setki (liczba);
 
     return 0;
 }
